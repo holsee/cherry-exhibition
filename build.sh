@@ -12,7 +12,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DIST="$HERE/dist"
-THEMES=(default cherrybomb porcelain teletype prism constellation warp erosion vortex halftone isometric sylva tideform cathode kage broadsheet brutalist cinema bento showoff)
+THEMES=(default cherrybomb porcelain teletype prism constellation warp erosion vortex halftone isometric sylva tideform cathode kage broadsheet brutalist cinema bento showoff atlas bellows mercury flipdot transit loom topo desktop swiss sketchbook)
 # ONLY="a b" rebuilds just those legs in place (no dist wipe) — the
 # preview loop while a theme is being worked on.
 if [ -n "${ONLY:-}" ]; then read -r -a THEMES <<< "$ONLY"; fi

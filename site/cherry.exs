@@ -7,8 +7,5 @@
   url: "https://cherrybomb.dev",
   description: "Notes on the BEAM, backpressure, and the long tail of distributed systems.",
   author: "Juno Vale",
-  search: "cherry",
-  nav: [
-    [label: "Themes", href: "https://themes.cherrybomb.dev/"]
-  ]
+  search: "cherry"
 ]

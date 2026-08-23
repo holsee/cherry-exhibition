@@ -33,7 +33,7 @@ jobs:
       - name: Build all theme legs + hub
         run: |
           (cd .cherry-src && mix deps.get && mix compile)
-          CHERRY_SRC="$PWD/.cherry-src" ./build.sh
+          CHERRY_SRC="$PWD/.cherry-src" bash build.sh
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

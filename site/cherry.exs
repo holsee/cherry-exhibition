@@ -4,7 +4,7 @@
 # overrides here by design.
 [
   title: "Juno Vale",
-  url: "https://themes.cherrybomb.dev",
+  url: "https://cherrybomb.dev",
   description: "Notes on the BEAM, backpressure, and the long tail of distributed systems.",
   author: "Juno Vale",
   search: "cherry",

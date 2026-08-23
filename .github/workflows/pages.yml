@@ -1,0 +1,48 @@
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The exhibition tracks cherry's develop until 0.6.0 releases;
+      # then this switches to the release binary via the cherry action.
+      - uses: actions/checkout@v7
+        with:
+          repository: holsee/cherry
+          ref: develop
+          path: .cherry-src
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: "1.18"
+          otp-version: "27"
+      - name: Build all theme legs + hub
+        run: |
+          (cd .cherry-src && mix deps.get && mix compile)
+          CHERRY_SRC="$PWD/.cherry-src" ./build.sh
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

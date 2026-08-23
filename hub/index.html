@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cherry Themes</title>
+<meta name="description" content="Every official Cherry theme, wearing the same site. One content tree, five worlds.">
+<link rel="canonical" href="https://themes.cherrybomb.dev/">
+<style>
+:root {
+  --bg: #f6f5f2;
+  --fg: #1f2328;
+  --muted: #59626c;
+  --border: #e2e1dc;
+  --accent: #b3173e;
+  --card: #ffffff;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141517;
+    --fg: #e3e1dd;
+    --muted: #a2a6ad;
+    --border: #2b2e34;
+    --accent: #f4718c;
+    --card: #1c1e22;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  line-height: 1.6;
+}
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+header.site { padding: 4rem 0 1rem; }
+.eyebrow {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1 { font-size: 2.5rem; margin: 0.5rem 0; text-wrap: balance; }
+.lede { max-width: 44rem; color: var(--muted); font-size: 1.125rem; margin: 0 0 1rem; }
+.lede a { color: var(--accent); }
+main { padding: 2rem 0 5rem; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+  gap: 2rem;
+}
+.card {
+  display: block;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14); }
+.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}
+.card img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border); }
+.card .meta { padding: 1rem 1.25rem 1.25rem; }
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.1875rem;
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+.card h2 .visit { color: var(--accent); font-weight: 400; }
+.card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.badge {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  vertical-align: 0.15rem;
+  margin-left: 0.4rem;
+}
+footer.site {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0 2.5rem;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+footer.site a { color: var(--muted); }
+footer.site a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+<header class="site">
+<div class="wrap">
+<p class="eyebrow">cherry · the exhibition</p>
+<h1>Every theme, wearing the same site</h1>
+<p class="lede">One content tree — pages, a blog, a portfolio, a print-ready CV — built once per official <a href="https://cherrybomb.dev">Cherry</a> theme. Same routes everywhere, so swap mid-page and you stay where you were. Cards follow your system's light or dark scheme; every site has its own toggle.</p>
+</div>
+</header>
+<main>
+<div class="wrap">
+<div class="grid">
+<a class="card" href="/t/default/">
+  <picture>
+    <source srcset="/shots/default-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/shots/default-light.png" alt="The default theme: quiet typography-first blog pages" width="1200" height="750" loading="lazy">
+  </picture>
+  <div class="meta">
+    <h2>default <span class="visit">→</span></h2>
+    <p>The category standard, played straight. Charter prose, one cherry accent, zero webfonts.</p>
+  </div>
+</a>
+<a class="card" href="/t/cherrybomb/">
+  <picture>
+    <source srcset="/shots/cherrybomb-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/shots/cherrybomb-light.png" alt="The cherrybomb theme: neon night wall by dark, poster paper by day" width="1200" height="750" loading="lazy">
+  </picture>
+  <div class="meta">
+    <h2>cherrybomb <span class="visit">→</span></h2>
+    <p>The brand. Neon night wall by dark, poster paper by day, Noto Sans Mono where the code burns.</p>
+  </div>
+</a>
+<a class="card" href="/t/porcelain/">
+  <picture>
+    <source srcset="/shots/porcelain-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/shots/porcelain-light.png" alt="The porcelain theme: glazed ceramic ground, Literata serif, sage accent" width="1200" height="750" loading="lazy">
+  </picture>
+  <div class="meta">
+    <h2>porcelain <span class="badge">CSS-only</span> <span class="visit">→</span></h2>
+    <p>Glazed-ceramic ground, Literata serif, a sage accent applied like a maker's mark.</p>
+  </div>
+</a>
+<a class="card" href="/t/teletype/">
+  <picture>
+    <source srcset="/shots/teletype-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/shots/teletype-light.png" alt="The teletype theme: all-mono, amber phosphor terminal by night" width="1200" height="750" loading="lazy">
+  </picture>
+  <div class="meta">
+    <h2>teletype <span class="badge">CSS-only</span> <span class="visit">→</span></h2>
+    <p>All-mono for the devlog crowd: paper printout by day, amber-phosphor terminal by night.</p>
+  </div>
+</a>
+<a class="card" href="/t/prism/">
+  <picture>
+    <source srcset="/shots/prism-dark.png" media="(prefers-color-scheme: dark)">
+    <img src="/shots/prism-light.png" alt="The prism theme: a live gradient mesh under glass surfaces" width="1200" height="750" loading="lazy">
+  </picture>
+  <div class="meta">
+    <h2>prism <span class="badge">WebGL</span> <span class="visit">→</span></h2>
+    <p>A live gradient mesh painted by a 5&#8202;KB shader from the theme's own tokens, under glass.</p>
+  </div>
+</a>
+</div>
+</div>
+</main>
+<footer class="site">
+<div class="wrap">
+Built with <a href="https://cherrybomb.dev">Cherry</a> · content is the Juno Vale demo site · <a href="https://github.com/holsee/cherry-exhibition">source</a>
+</div>
+</footer>
+</body>
+</html>

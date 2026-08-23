@@ -12,7 +12,10 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 DIST="$HERE/dist"
-THEMES=(default cherrybomb porcelain teletype prism)
+THEMES=(default cherrybomb porcelain teletype prism constellation warp erosion vortex halftone isometric sylva tideform cathode kage broadsheet brutalist cinema bento showoff)
+# ONLY="a b" rebuilds just those legs in place (no dist wipe) — the
+# preview loop while a theme is being worked on.
+if [ -n "${ONLY:-}" ]; then read -r -a THEMES <<< "$ONLY"; fi
 
 native() { # path — Git Bash hands the BEAM /c/... paths it cannot read
   if command -v cygpath >/dev/null 2>&1; then cygpath -m "$1"; else echo "$1"; fi
@@ -34,7 +37,7 @@ run_cherry() { # verb args...
   fi
 }
 
-rm -rf "$DIST"
+if [ -z "${ONLY:-}" ]; then rm -rf "$DIST"; fi
 mkdir -p "$DIST"
 
 for theme in "${THEMES[@]}"; do
